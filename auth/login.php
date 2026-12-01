@@ -1,12 +1,12 @@
 
 <?php
-session_start();
+    session_start();
 
-$error = $_SESSION["error"] ?? "";
-$username = $_SESSION["login_username"] ?? "";
+    $error = $_SESSION["error"] ?? [];
+    $username = $_SESSION["login_username"] ?? "";
 
-unset($_SESSION["error"]);
-unset($_SESSION["login_username"]);
+    unset($_SESSION["error"]);
+    unset($_SESSION["login_username"]);
 ?>
 
 <!DOCTYPE html>
@@ -27,17 +27,33 @@ unset($_SESSION["login_username"]);
         <form action="proses_login.php" method="POST">
 
             <label>Username</label><br>
+
             <input type="text" name="username"
-                   value="<?php echo htmlspecialchars($username); ?>">
+                value="<?php echo htmlspecialchars($username); ?>">
+
+            <?php
+            if (isset($error["username"])) {
+                echo "<span class='error'>" .
+                     htmlspecialchars($error["username"]) .
+                     "</span>";
+            }
+            ?>
+
             <br><br>
 
             <label>Password</label><br>
-            <input type="password" name="password">
-            <br><br>
 
-            <?php if ($error != "") { ?>
-                <p class="error"><?php echo $error; ?></p>
-            <?php } ?>
+            <input type="password" name="password">
+
+            <?php
+            if (isset($error["password"])) {
+                echo "<span class='error'>" .
+                     htmlspecialchars($error["password"]) .
+                     "</span>";
+            }
+            ?>
+
+            <br><br>
 
             <button type="submit" name="login">Login</button>
 

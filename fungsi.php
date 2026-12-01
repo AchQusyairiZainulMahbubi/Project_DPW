@@ -103,6 +103,17 @@
         return $error;
     }
 
+    // validasi tanggal
+    function tanggal($error, $tanggal) {
+        $regex = "/^(0[1-9]|[12][0-9]|3[01])[- /.](0[1-9]|1[0-2])[- /.](19|20)\d\d$/";
+
+        if (is_required($tanggal)) {
+            $error["tanggal"] = "Tanggal tidak boleh kosong";
+        } else if (!preg_match($regex, $tanggal)) {
+            $error["tanggal"] = "Format tanggal tidak valid";
+        }
+    }
+
     // Validasi form topik diskusi (compose dan edit) oleh client
     function validasi_topik($error, $title, $content, $id_categori) {
 
